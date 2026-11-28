@@ -337,10 +337,10 @@ export const esMX = {
       title: "Preferencias",
       theme: {
         name: "Tema",
-        desc: "La apariencia oscura llegará con el refinamiento del sistema de diseño.",
+        desc: "Alterna entre los temas claro y oscuro de Money Path.",
         light: "Claro",
         dark: "Oscuro",
-        soon: "Próximamente",
+        soon: "",
         saved: "Preferencia guardada",
       },
       currencySection: {
@@ -817,6 +817,29 @@ export const esMX = {
       situation: "Situación actual",
       progress: "Tu progreso",
       nextStep: "Money Path™",
+    },
+
+    overview: {
+      month: "Resumen del mes",
+      netWorth: "Patrimonio neto",
+      netWorthHint: "Tu patrimonio total hasta ahora",
+      income: "Ingresos",
+      expenses: "Gastos",
+      balance: "Saldo del mes",
+      cashFlow: "Flujo financiero",
+      lastMonths: "Ingresos y gastos de los últimos seis meses",
+      recentActivity: "Movimientos recientes",
+      viewAll: "Ver presupuesto",
+      noActivity: "Tus movimientos aparecerán aquí cuando los registres.",
+      lightMode: "Activar tema claro",
+      darkMode: "Activar tema oscuro",
+      incomeTransaction: "Ingreso",
+      expenseTransaction: "Gasto",
+      goals: "Metas financieras",
+      seeGoals: "Ver metas",
+      actions: "Acciones rápidas",
+      addTransaction: "Agregar movimiento",
+      seeInvestments: "Ver inversiones",
     },
 
     charts: {

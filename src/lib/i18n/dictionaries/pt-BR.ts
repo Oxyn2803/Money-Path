@@ -329,10 +329,10 @@ export const ptBR = {
       title: "Preferências",
       theme: {
         name: "Tema",
-        desc: "A aparência escura chega com o refinamento do design system.",
+        desc: "Alterne entre os temas claro e escuro do Money Path.",
         light: "Claro",
         dark: "Escuro",
-        soon: "Em breve",
+        soon: "",
         saved: "Preferência salva",
       },
       currencySection: {
@@ -806,6 +806,29 @@ export const ptBR = {
       situation: "Situação atual",
       progress: "O seu progresso",
       nextStep: "Money Path™",
+    },
+
+    overview: {
+      month: "Resumo do mês",
+      netWorth: "Patrimônio líquido",
+      netWorthHint: "Seu patrimônio total até agora",
+      income: "Receitas",
+      expenses: "Despesas",
+      balance: "Saldo do mês",
+      cashFlow: "Fluxo financeiro",
+      lastMonths: "Receitas e despesas nos últimos seis meses",
+      recentActivity: "Movimentações recentes",
+      viewAll: "Ver orçamento",
+      noActivity: "Suas movimentações aparecerão aqui quando forem registradas.",
+      lightMode: "Ativar tema claro",
+      darkMode: "Ativar tema escuro",
+      incomeTransaction: "Receita",
+      expenseTransaction: "Despesa",
+      goals: "Metas financeiras",
+      seeGoals: "Ver metas",
+      actions: "Ações rápidas",
+      addTransaction: "Adicionar movimentação",
+      seeInvestments: "Ver investimentos",
     },
 
     charts: {

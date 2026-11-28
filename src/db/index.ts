@@ -3,22 +3,27 @@ import { Pool } from "pg";
 
 const databaseUrl = process.env.DATABASE_URL;
 
-if (!databaseUrl) {
-  throw new Error("DATABASE_URL is required");
-}
+export const hasDatabase = Boolean(databaseUrl);
 
 const globalForDb = globalThis as typeof globalThis & {
   __arenaNextJsPostgresqlPool?: Pool;
 };
 
-export const pool =
-  globalForDb.__arenaNextJsPostgresqlPool ??
-  new Pool({
-    connectionString: databaseUrl,
-  });
+export const pool: Pool | null = databaseUrl
+  ? globalForDb.__arenaNextJsPostgresqlPool ?? new Pool({ connectionString: databaseUrl })
+  : null;
 
-if (process.env.NODE_ENV !== "production") {
+if (pool && process.env.NODE_ENV !== "production") {
   globalForDb.__arenaNextJsPostgresqlPool = pool;
 }
 
-export const db = drizzle(pool);
+const unavailableDatabase = new Proxy({} as ReturnType<typeof drizzle>, {
+  get(_target, property) {
+    if (property === "then") return undefined;
+    throw new Error(
+      "DATABASE_URL is not configured. Database-backed features are unavailable in this environment.",
+    );
+  },
+});
+
+export const db: ReturnType<typeof drizzle> = pool ? drizzle(pool) : unavailableDatabase;

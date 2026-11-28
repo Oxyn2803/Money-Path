@@ -459,9 +459,10 @@ export function SettingsModule({
                 <button
                   type="button"
                   onClick={() => void saveTheme("light")}
-                  className={`rounded-xl border px-4 py-2.5 text-sm font-bold transition-colors ${
+                  aria-pressed={theme === "light"}
+                  className={`min-h-11 rounded-xl border px-4 py-2.5 text-sm font-bold transition-colors ${
                     theme === "light"
-                      ? "border-primary bg-primary text-primary-50"
+                      ? "border-primary bg-primary text-primary-950"
                       : "border-border bg-surface text-muted hover:border-primary-300"
                   }`}
                 >
@@ -469,11 +470,15 @@ export function SettingsModule({
                 </button>
                 <button
                   type="button"
-                  disabled
-                  className="cursor-not-allowed rounded-xl border border-dashed border-border-strong px-4 py-2.5 text-sm font-bold text-faint"
-                  title={s.preferences.theme.soon}
+                  onClick={() => void saveTheme("dark")}
+                  aria-pressed={theme === "dark"}
+                  className={`min-h-11 rounded-xl border px-4 py-2.5 text-sm font-bold transition-colors ${
+                    theme === "dark"
+                      ? "border-primary bg-primary text-primary-950"
+                      : "border-border bg-surface text-muted hover:border-primary-300"
+                  }`}
                 >
-                  {s.preferences.theme.dark} · {s.preferences.theme.soon}
+                  {s.preferences.theme.dark}
                 </button>
               </CardContent>
             </Card>

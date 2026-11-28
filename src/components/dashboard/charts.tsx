@@ -127,7 +127,7 @@ export function ExpenseDonut({ slices }: { slices: ExpenseSlice[] }) {
         aria-label="Distribución de gastos del mes"
         className="max-w-full shrink-0 -rotate-90"
       >
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#ecf4f4" strokeWidth="24" />
+        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--color-border)" strokeWidth="24" />
         {segments.map((segment, index) => {
           const fraction = total > 0 ? segment.amount / total : 0;
           const dash = fraction * circumference;
@@ -156,7 +156,7 @@ export function ExpenseDonut({ slices }: { slices: ExpenseSlice[] }) {
           dominantBaseline="central"
           fontSize="16"
           fontWeight="700"
-          fill="#16262b"
+          fill="var(--color-text)"
           transform={`rotate(90 ${size / 2} ${size / 2})`}
         >
           {compact(total)}

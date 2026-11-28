@@ -12,6 +12,8 @@ import { MobileNav } from "@/components/app/mobile-nav";
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
+
+export const dynamic = "force-dynamic";
 import { SessionGate } from "@/components/app/session-gate";
 import { Sidebar } from "@/components/app/sidebar";
 import { Wordmark } from "@/components/wordmark";
@@ -20,6 +22,7 @@ import { getSession } from "@/lib/auth";
 import { getDictionary } from "@/lib/i18n";
 import { isOnboardingCompleted } from "@/lib/onboarding";
 import { getTheme } from "@/lib/settings-page";
+import { hasDatabase } from "@/db";
 
 /**
  * Layout del aplicativo Money Path.
@@ -33,6 +36,21 @@ import { getTheme } from "@/lib/settings-page";
  */
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const dict = await getDictionary();
+
+  if (!hasDatabase && process.env.NODE_ENV !== "production") {
+    return (
+      <div className="min-h-dvh bg-background text-text transition-colors duration-300" data-theme="dark" data-color-scheme="dark">
+        <header className="border-b border-border bg-background/95">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
+            <Link href="/app" aria-label="Money Path — Pré-visualização"><Wordmark /></Link>
+            <span className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted">Pré-visualização sem banco</span>
+          </div>
+        </header>
+        <main className="mx-auto w-full max-w-7xl px-5 pb-12 pt-6">{children}</main>
+      </div>
+    );
+  }
+
   const session = await getSession();
 
   // Sin onboarding completo, la primera parada es el diagnóstico inicial.

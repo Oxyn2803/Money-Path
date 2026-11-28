@@ -4,6 +4,8 @@ import { Wordmark } from "@/components/wordmark";
 import { getDictionary } from "@/lib/i18n";
 
 /** Layout das páginas públicas de autenticación — Etapa 29 (dark style). */
+export const dynamic = "force-dynamic";
+
 export default async function AuthLayout({ children }: { children: ReactNode }) {
   const dict = await getDictionary();
 
