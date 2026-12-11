@@ -1,0 +1,109 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { Wordmark } from "@/components/wordmark";
+import { cn } from "@/lib/utils";
+
+const NAV_ITEMS = [
+  { label: "Producto", href: "#producto" },
+  { label: "Funcionalidades", href: "#modules" },
+  { label: "Cómo funciona", href: "#como-funciona" },
+  { label: "Planes", href: "#planes" },
+  { label: "FAQ", href: "#faq" },
+];
+
+export function LandingNavbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  return (
+    <header className="fixed top-0 inset-x-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 sm:h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="shrink-0 focus:outline-none transition-transform hover:scale-[1.02]">
+          <Wordmark size="default" />
+        </Link>
+
+        {/* Desktop Nav */}
+        <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-1 rounded-full border border-border bg-surface/50 px-4 py-1.5 backdrop-blur-md">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="rounded-full px-3.5 py-1.5 text-xs font-medium text-text-secondary transition-all hover:bg-elevated hover:text-text hover:border-primary/20"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Desktop Actions */}
+        <div className="hidden lg:flex items-center gap-3">
+          <Link
+            href="/login"
+            className="rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-text transition-all hover:border-primary/30 hover:bg-elevated"
+          >
+            Iniciar sesión
+          </Link>
+          <Link
+            href="/register"
+            className="group inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-glow transition-all hover:bg-primary-hover hover:shadow-glow-lg active:scale-[0.98]"
+          >
+            <span>Comenzar gratis</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+          className={cn(
+            "inline-flex h-9 w-9 items-center justify-center rounded-full",
+            "border border-border bg-surface text-text",
+            "lg:hidden hover:border-primary/40"
+          )}
+        >
+          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="border-t border-border bg-surface/95 px-4 pb-6 pt-4 backdrop-blur-xl lg:hidden">
+          <nav className="flex flex-col gap-1.5">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-text-secondary transition-all hover:bg-elevated hover:text-text"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="mt-5 flex flex-col gap-2.5 border-t border-border pt-4">
+            <Link
+              href="/login"
+              onClick={() => setMobileOpen(false)}
+              className="w-full rounded-full border border-border bg-elevated py-2.5 text-center text-xs font-semibold text-text"
+            >
+              Iniciar sesión
+            </Link>
+            <Link
+              href="/register"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-primary py-2.5 text-center text-xs font-bold text-primary-foreground shadow-glow"
+            >
+              <span>Comenzar gratis</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
