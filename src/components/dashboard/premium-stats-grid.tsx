@@ -71,7 +71,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
               </Badge>
             ) : null}
           </div>
-          <MoneyValue amount={data.incomeMonth.amount} kind="income" size="lg" />
+          <MoneyValue amount={data.incomeMonth.amount} kind="income" size="lg" currency={currency} />
         </StatCard>
       ),
     },
@@ -97,7 +97,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
               </Badge>
             ) : null}
           </div>
-          <MoneyValue amount={data.expensesMonth.amount} kind="expense" size="lg" />
+          <MoneyValue amount={data.expensesMonth.amount} kind="expense" size="lg" currency={currency} />
         </StatCard>
       ),
     },
@@ -121,6 +121,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
             amount={data.balance}
             kind={data.balance < 0 ? "expense" : "income"}
             size="lg"
+            currency={currency}
           />
         </StatCard>
       ),
@@ -143,7 +144,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
             </span>
             <Badge tone="neutral">{dict.dashboard.estimatedBadge}</Badge>
           </div>
-          <MoneyValue amount={data.savingsInvestment} kind="investment" size="lg" />
+          <MoneyValue amount={data.savingsInvestment} kind="investment" size="lg" currency={currency} />
         </StatCard>
       ),
     },
@@ -165,7 +166,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
             </span>
           </div>
           {data.debtsTotal.hasDebts ? (
-            <MoneyValue amount={data.debtsTotal.amount} kind="debt" size="lg" />
+            <MoneyValue amount={data.debtsTotal.amount} kind="debt" size="lg" currency={currency} />
           ) : (
             <p className="font-display text-lg font-semibold text-success">—</p>
           )}
@@ -194,7 +195,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
                 {dict.dashboard.indicators.fondo}
               </span>
             </div>
-            <MoneyValue amount={data.emergencyFund.current} kind="goal" size="lg" />
+            <MoneyValue amount={data.emergencyFund.current} kind="goal" size="lg" currency={currency} />
             <div className="mt-2">
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-primary-soft ring-1 ring-inset ring-border/60">
                 <div 
@@ -227,7 +228,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
               {dict.dashboard.indicators.patrimonio}
             </span>
           </div>
-          <MoneyValue amount={data.netWorth.amount} kind="equity" size="lg" />
+          <MoneyValue amount={data.netWorth.amount} kind="equity" size="lg" currency={currency} />
         </StatCard>
       ),
     },
@@ -262,6 +263,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
                 amount={savings}
                 kind={savings >= 0 ? "income" : "expense"}
                 size="sm"
+                currency={currency}
               />{" "}
               · {dict.dashboard.charts.currentMonth}
             </p>

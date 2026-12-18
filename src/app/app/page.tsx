@@ -9,7 +9,8 @@ import {
 } from "@/components/ui/premium-card";
 import { PremiumBackground } from "@/components/ui/premium-background";
 import { IconRoute } from "@/components/icons";
-import { GoalsProgress, NetWorthArea } from "@/components/dashboard/charts-recharts";
+import { GoalsProgress } from "@/components/dashboard/charts-recharts";
+import FinancialRibbon from "@/components/charts/financial-ribbon";
 import { CustomizeDashboard } from "@/components/dashboard/customize-modal";
 import { NextStepCard } from "@/components/dashboard/next-step-card";
 import { PremiumStatsGrid } from "@/components/dashboard/premium-stats-grid";
@@ -35,14 +36,50 @@ function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+/** Filtra o histórico de patrimônio pelo período selecionado (preserva ranges). */
+function filterByPeriod(
+  points: { date: string; amount: number }[],
+  period: string | undefined,
+): { date: string; amount: number }[] {
+  if (!period || period === "all") return points;
+  const now = new Date();
+  let cutoff: Date;
+  switch (period) {
+    case "days7":
+      cutoff = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+      break;
+    case "days30":
+      cutoff = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+      break;
+    case "month":
+      cutoff = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+      break;
+    case "year":
+      cutoff = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000);
+      break;
+    default:
+      return points;
+  }
+  const iso = cutoff.toISOString().slice(0, 10);
+  return points.filter((p) => String(p.date) >= iso);
+}
+
 /** Página Inicio: dashboard completo (layout de referência, identidade Money Path). */
-export default async function InicioPage() {
+export default async function InicioPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ period?: string }>;
+}) {
   const dict = await getDictionary();
   const session = await getSession();
   if (!session) redirect("/login");
 
   const data = await getDashboardData(session.user.id);
   if (!data) redirect("/onboarding");
+
+  const { period } = await searchParams;
+  // Histórico filtrado pelo período selecionado na toolbar (botões funcionais).
+  const periodHistory = filterByPeriod(data.netWorthHistory, period);
 
   // La deuda prioritaria alimenta el preview del Money Path (Etapa 10).
   let topDebtName: string | null = null;
@@ -82,7 +119,8 @@ export default async function InicioPage() {
   }));
 
   // Evolução do patrimônio: valor atual + variação percentual para o caption.
-  const nw = data.netWorthHistory;
+  // Usa o histórico filtrado pelo período ativo.
+  const nw = periodHistory;
   const nwLatest = nw.length ? nw[nw.length - 1].amount : data.netWorth.amount;
   const nwFirst = nw.length ? nw[0].amount : data.netWorth.amount;
   const nwDeltaPct =
@@ -132,8 +170,12 @@ export default async function InicioPage() {
               </div>
             </PremiumCardHeader>
             <PremiumCardContent>
-              <NetWorthArea points={data.netWorthHistory} />
-              {data.netWorthHistory.length <= 1 ? (
+              <FinancialRibbon
+                points={periodHistory}
+                currency={data.currency}
+                label={dict.dashboard.charts.netWorth}
+              />
+              {periodHistory.length <= 1 ? (
                 <p className="mt-2 text-xs leading-relaxed text-text-secondary">
                   {dict.dashboard.charts.netWorthSingle}
                 </p>
