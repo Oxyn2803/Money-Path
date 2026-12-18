@@ -64,7 +64,7 @@ function ChartContainer({
       <div
         data-chart={chartId}
         className={cn(
-          "[&_.recharts-cartesian-axis-tick_text]:fill-text-muted [&_.recharts-cartesian-grid-line]:stroke-border/50 [&_.recharts-tooltip-cursor]:fill-elevated/50 [&_.recharts-polar-grid_[stroke]:last]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-elevated [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-elevated [&_.recharts-reference-line_[stroke]]:stroke-border [&_.recharts-dot[stroke]]:stroke-border [&_.recharts-layer]:outline-hidden [&_.recharts-sector]:outline-hidden [&_.recharts-surface]:outline-hidden [&_.recharts-surface]:focus:outline-hidden",
+          "[&_.recharts-cartesian-axis-tick_text]:fill-text-muted [&_.recharts-cartesian-grid-line]:stroke-border/50 [&_.recharts-tooltip-cursor]:fill-elevated/50 [&_.recharts-polar-grid_[stroke]:last-of-type]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-elevated [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-elevated [&_.recharts-reference-line_[stroke]]:stroke-border [&_.recharts-dot[stroke]]:stroke-border [&_.recharts-layer]:outline-hidden [&_.recharts-sector]:outline-hidden [&_.recharts-surface]:outline-hidden [&_.recharts-surface]:focus:outline-hidden",
           className
         )}
         {...props}
