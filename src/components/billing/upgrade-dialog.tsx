@@ -10,6 +10,7 @@ import {
   IconArrowRight,
   IconCheck,
   IconLock,
+  IconSpinner,
 } from "@/components/icons";
 import { useDictionary } from "@/lib/i18n";
 import {
@@ -18,13 +19,16 @@ import {
   annualSavingsPercent,
   formatMinor,
   type BillingInterval,
+  type PlanId,
 } from "@/config/plans";
 
 export interface UpgradeDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Feature que motivó el upgrade (para el encabezado contextual). */
+  /** Feature que motivó o upgrade (para o encabezado contextual). */
   featureLabel?: string;
+  /** Plano a contratar: `pro` (padrão) ou `essential`. */
+  plan?: Extract<PlanId, "essential" | "pro">;
 }
 
 interface CheckoutResponse {
@@ -35,26 +39,34 @@ interface CheckoutResponse {
   interval?: BillingInterval;
   priceMinor?: number;
   currency?: string;
+  /** URL da pasarela de pagamento (Cakto) cando o checkout é creado. */
+  checkoutUrl?: string | null;
   activated?: boolean;
 }
 
-type Phase = "idle" | "loading" | "result";
+type Phase = "idle" | "loading" | "redirecting" | "result";
 
 /**
  * Diálogo de upgrade (Etapa 22).
  *
- * Nunca muestra un estado de éxito: el checkout responde con un código
- * honesto cuando no hay gateway y el diálogo explica exactamente eso.
+ * Nunca mostra un estado de éxito simulado: o checkout responde cun código
+ * honesto cando non hai gateway, e cando hai (Cakto) redirixe ao checkout
+ * hospedado. A activación do plano só ocorre vía webhook firmado.
  */
-export function UpgradeDialog({ open, onOpenChange, featureLabel }: UpgradeDialogProps) {
+export function UpgradeDialog({
+  open,
+  onOpenChange,
+  featureLabel,
+  plan: planProp = "pro",
+}: UpgradeDialogProps) {
   const dict = useDictionary();
   const copy = dict.billing.upgrade;
   const [interval, setInterval] = useState<BillingInterval>("year");
   const [phase, setPhase] = useState<Phase>("idle");
   const [result, setResult] = useState<CheckoutResponse | null>(null);
 
-  const plan = PLAN_CATALOG.pro;
-  const price = plan.prices[interval];
+  const planDef = PLAN_CATALOG[planProp];
+  const price = planDef.prices[interval];
 
   async function handleCheckout() {
     setPhase("loading");
@@ -62,7 +74,7 @@ export function UpgradeDialog({ open, onOpenChange, featureLabel }: UpgradeDialo
       const response = await fetch("/api/billing/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: "pro", interval }),
+        body: JSON.stringify({ plan: planProp, interval }),
       });
       const data = (await response.json()) as CheckoutResponse;
       if (response.status === 401) {
@@ -71,6 +83,14 @@ export function UpgradeDialog({ open, onOpenChange, featureLabel }: UpgradeDialo
           code: "UNAUTHORIZED",
           message: "Inicia sesión para continuar al pago. No se realizó ningún cobro.",
         });
+        setPhase("result");
+        return;
+      }
+      // Checkout real creado: rediriximos á pasarela de pagamento Cakto.
+      if (data.ok && data.checkoutUrl) {
+        setResult(data);
+        setPhase("redirecting");
+        window.location.href = data.checkoutUrl;
         return;
       }
       setResult(data);
@@ -81,7 +101,7 @@ export function UpgradeDialog({ open, onOpenChange, featureLabel }: UpgradeDialo
         message: "No se pudo contactar al servidor. No se realizó ningún cobro.",
       });
     } finally {
-      setPhase("result");
+      if (phase !== "redirecting") setPhase("result");
     }
   }
 
@@ -107,13 +127,17 @@ export function UpgradeDialog({ open, onOpenChange, featureLabel }: UpgradeDialo
           <Button variant="ghost" onClick={handleClose}>
             {phase === "result" ? copy.keepFree : copy.close}
           </Button>
-          {phase !== "result" ? (
+          {(phase === "idle" || phase === "loading") ? (
             <Button
               onClick={handleCheckout}
               loading={phase === "loading"}
               iconRight={<IconArrowRight size={15} />}
             >
               {phase === "loading" ? copy.processing : copy.payNow}
+            </Button>
+          ) : phase === "redirecting" ? (
+            <Button variant="soft" disabled iconRight={<IconSpinner size={15} />}>
+              {dict.billing.subscription.redirecting ?? "Redirigiendo al pago…"}
             </Button>
           ) : (
             <Link href="/app/suscripcion" onClick={handleClose}>
@@ -123,7 +147,12 @@ export function UpgradeDialog({ open, onOpenChange, featureLabel }: UpgradeDialo
         </div>
       }
     >
-      {phase !== "result" ? (
+      {phase === "redirecting" ? (
+        <div className="flex flex-col items-center gap-3 py-6 text-center">
+          <IconSpinner size={22} className="text-primary-600" />
+          <p className="text-sm text-muted">{dict.billing.subscription.redirecting ?? "Redirigiendo al pago…"}</p>
+        </div>
+      ) : phase !== "result" ? (
         <div className="flex flex-col gap-5">
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-muted">
@@ -131,7 +160,7 @@ export function UpgradeDialog({ open, onOpenChange, featureLabel }: UpgradeDialo
             </p>
             <div className="flex flex-col gap-2">
               {intervalOptions.map((option) => {
-                const optionPrice = plan.prices[option];
+                const optionPrice = planDef.prices[option];
                 const active = interval === option;
                 return (
                   <button
@@ -163,9 +192,7 @@ export function UpgradeDialog({ open, onOpenChange, featureLabel }: UpgradeDialo
                           {option === "year"
                             ? dict.billing.common.equivalent.replace(
                                 "{amount}",
-                                formatMinor(
-                                  Math.round((plan.prices.year.minor ?? 0) / 12),
-                                ),
+                                formatMinor(Math.round((planDef.prices.year.minor ?? 0) / 12)),
                               )
                             : copy.dueOnBilling}
                         </span>
@@ -201,8 +228,8 @@ export function UpgradeDialog({ open, onOpenChange, featureLabel }: UpgradeDialo
               <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
                 <Badge tone="accent">
                   {dict.billing.common.saveLabel
-                    .replace("{amount}", formatMinor(annualSavingsMinor()))
-                    .replace("{percent}", String(annualSavingsPercent()))}
+                    .replace("{amount}", formatMinor(annualSavingsMinor(planProp)))
+                    .replace("{percent}", String(annualSavingsPercent(planProp)))}
                 </Badge>
               </p>
             ) : null}
