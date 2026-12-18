@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
@@ -10,8 +9,8 @@ import './silk-background.css';
  * re-renders when it changes. The rest of the app toggles that attribute
  * (see settings-client / theme-toggle), so the Silk background follows it.
  */
-function useThemeMode(): 'light' | 'dark' {
-  const [mode, setMode] = useState<'light' | 'dark'>('dark');
+function useThemeMode() {
+  const [mode, setMode] = useState('dark');
   useEffect(() => {
     const root = document.documentElement;
     const read = () => setMode(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
