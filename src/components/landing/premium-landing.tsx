@@ -63,21 +63,25 @@ export function PremiumLandingPage() {
       <section
         id="inicio"
         ref={heroRef}
+        data-theme="dark"
         className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 pb-24 pt-32 text-center"
       >
+        {/* ── Fondo: Silk (modo dark) + glows verdes + viñeta ────────────── */}
         <div aria-hidden className="absolute inset-0 -z-10">
-          <SilkBackground className="h-full w-full" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background" />
+          <SilkBackground className="h-full w-full" lightMode={false} />
+          <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(0,200,83,0.22),transparent_70%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/60 via-[#0A0A0A]/20 to-[#F6F8F7]" />
         </div>
         <div
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-24 -z-10 h-72 w-[34rem] -translate-x-1/2 rounded-full bg-primary/25 blur-3xl"
+          className="pointer-events-none absolute left-1/2 top-20 -z-10 h-80 w-[36rem] -translate-x-1/2 rounded-full bg-primary/30 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-3xl">
+        {/* ── Tarjeta glass con el copy del hero (fintech premium) ───────── */}
+        <div className="relative mx-auto w-full max-w-3xl rounded-[28px] border border-white/10 bg-white/[0.04] px-6 py-10 shadow-[0_24px_80px_-20px_rgba(0,0,0,0.7)] backdrop-blur-2xl sm:px-12 sm:py-14">
           <span
             data-hero
-            className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary-soft/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary-light"
           >
             <Sparkles className="h-3.5 w-3.5" />
             Tu dinero, con dirección.
@@ -85,7 +89,7 @@ export function PremiumLandingPage() {
 
           <h1
             data-hero
-            className="mt-6 font-display text-4xl font-bold leading-[1.1] tracking-tight text-text sm:text-5xl lg:text-6xl"
+            className="mt-6 font-display text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl"
           >
             Deja de improvisar con tu dinero.
             <br />
@@ -95,7 +99,7 @@ export function PremiumLandingPage() {
 
           <p
             data-hero
-            className="mx-auto mt-6 max-w-xl text-base text-text-secondary sm:text-lg"
+            className="mx-auto mt-6 max-w-xl text-base text-white/70 sm:text-lg"
           >
             Organiza tus finanzas, entiende cómo se mueve tu dinero y convierte
             tus objetivos en un plan claro. Todo lo que necesitas para tomar
@@ -106,26 +110,26 @@ export function PremiumLandingPage() {
             data-hero
             className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
-            <LinkButton href="/register" size="lg" className="rounded-full">
+            <LinkButton href="/register" size="lg" className="rounded-full shadow-glow">
               Comenzar gratis
             </LinkButton>
             <LinkButton
               href="/#funciones"
               variant="outline"
               size="lg"
-              className="rounded-full"
+              className="rounded-full border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"
             >
               Conocer Money Path
             </LinkButton>
           </div>
 
-          <p data-hero className="mt-5 text-xs text-text-muted">
+          <p data-hero className="mt-5 text-xs text-white/45">
             Empieza con el plan Free y descubre una nueva forma de organizar tus
             finanzas.
           </p>
         </div>
 
-        <div className="relative w-full">
+        <div className="relative mt-12 w-full">
           <HeroVisual />
         </div>
       </section>
