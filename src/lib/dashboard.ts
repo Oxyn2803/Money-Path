@@ -38,6 +38,7 @@ export const INDICATOR_IDS = [
   "deudas",
   "fondo",
   "patrimonio",
+  "taxa",
 ] as const;
 
 export type IndicatorId = (typeof INDICATOR_IDS)[number];
@@ -136,7 +137,9 @@ export async function getVisibleIndicators(userId: string): Promise<IndicatorId[
     );
     if (valid.length > 0) return valid;
   }
-  return [...INDICATOR_IDS];
+  // Por defecto: la selección de 4 indicadores de la referencia del dashboard
+  // (patrimonio, ingresos, gastos y tasa de economía).
+  return ["patrimonio", "ingresos", "gastos", "taxa"];
 }
 
 export async function setVisibleIndicators(

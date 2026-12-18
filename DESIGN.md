@@ -24,50 +24,50 @@ colors:
   gradient-end: "#69F0AE"
 typography:
   h1:
-    fontFamily: "Plus Jakarta Sans"
+    fontFamily: "Space Grotesk"
     fontSize: 3rem
     fontWeight: 800
     lineHeight: 1.1
     letterSpacing: "-0.03em"
   h2:
-    fontFamily: "Plus Jakarta Sans"
+    fontFamily: "Space Grotesk"
     fontSize: 2.25rem
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   h3:
-    fontFamily: "Plus Jakarta Sans"
+    fontFamily: "Space Grotesk"
     fontSize: 1.5rem
     fontWeight: 600
     lineHeight: 1.3
   h4:
-    fontFamily: "Plus Jakarta Sans"
+    fontFamily: "Space Grotesk"
     fontSize: 1.125rem
     fontWeight: 600
     lineHeight: 1.4
   body-lg:
-    fontFamily: "Inter"
+    fontFamily: "Onest"
     fontSize: 1.125rem
     fontWeight: 400
     lineHeight: 1.6
   body-md:
-    fontFamily: "Inter"
+    fontFamily: "Onest"
     fontSize: 1rem
     fontWeight: 400
     lineHeight: 1.5
   body-sm:
-    fontFamily: "Inter"
+    fontFamily: "Onest"
     fontSize: 0.875rem
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Inter"
+    fontFamily: "Onest"
     fontSize: 0.75rem
     fontWeight: 500
     lineHeight: 1
     letterSpacing: "0.05em"
   mono:
-    fontFamily: "JetBrains Mono"
+    fontFamily: "ui-monospace, monospace"
     fontSize: 0.875rem
     fontWeight: 400
 rounded:
@@ -162,7 +162,7 @@ El sistema de diseño se inspira en la estética de banca digital premium de Eme
 1. **Dark-first:** El fondo negro (#0A0A0A) reduce fatiga visual y da protagonismo al contenido financiero.
 2. **Glass morphism:** Cards y superficies con `backdrop-blur` y bordes semi-transparentes crean profundidad sin peso visual.
 3. **Acento esmeralda:** Un solo color de acento (verde esmeralda) guía la atención del usuario hacia acciones principales y datos positivos.
-4. **Tipografía jerárquica:** Plus Jakarta Sans para headings (impacto), Inter para body (legibilidad), JetBrains Mono para valores numéricos y monetarios.
+4. **Tipografía jerárquica:** Space Grotesk para headings/display (impacto, utilidad `font-display`), Onest para body (legibilidad, utilidad `font-sans`, fuente por defecto del `body`), ui-monospace para valores numéricos y monetarios (utilidad `font-mono`).
 5. **Espacio generoso:** Mucho whitespace (en este caso, "darkspace") entre elementos para sensación premium.
 
 ### Material language
@@ -213,25 +213,27 @@ Vidrio sobre obsidiana. Las superficies flotan sobre el fondo oscuro con transpa
 ## Typography
 
 ### Familias
-- **Plus Jakarta Sans** (Google Fonts): headings. Geométrica, moderna, con peso visual.
-- **Inter** (Google Fonts): body text. Optimizada para pantalla, excelente legibilidad.
-- **JetBrains Mono** (Google Fonts): valores monetarios (MXN $12,500.00), códigos, datos tabulares.
+- **Space Grotesk** (Google Fonts, vía `--font-space-grotesk` / `--font-display`): headings y titulares. Geométrica, moderna, con peso visual. Aplicada con la utilidad `font-display`.
+- **Onest** (Google Fonts, vía `--font-onest` / `--font-sans`): body text y textos de interfaz. Optimizada para pantalla, excelente legibilidad. Es la fuente por defecto del `body`.
+- **ui-monospace** (stack del sistema: `ui-monospace, monospace`, vía `--font-mono`): valores monetarios (MXN $12,500.00), códigos y datos tabulares. Aplicada con la utilidad `font-mono`.
 
 ### Escala
 | Token | Family | Size | Weight | Line Height | Letter Spacing |
 |---|---|---|---|---|---|
-| h1 | Plus Jakarta Sans | 3rem (48px) | 800 | 1.1 | -0.03em |
-| h2 | Plus Jakarta Sans | 2.25rem (36px) | 700 | 1.2 | -0.02em |
-| h3 | Plus Jakarta Sans | 1.5rem (24px) | 600 | 1.3 | — |
-| h4 | Plus Jakarta Sans | 1.125rem (18px) | 600 | 1.4 | — |
-| body-lg | Inter | 1.125rem (18px) | 400 | 1.6 | — |
-| body-md | Inter | 1rem (16px) | 400 | 1.5 | — |
-| body-sm | Inter | 0.875rem (14px) | 400 | 1.5 | — |
-| label | Inter | 0.75rem (12px) | 500 | 1 | 0.05em |
-| mono | JetBrains Mono | 0.875rem (14px) | 400 | — | — |
+| h1 | Space Grotesk | 3rem (48px) | 800 | 1.1 | -0.03em |
+| h2 | Space Grotesk | 2.25rem (36px) | 700 | 1.2 | -0.02em |
+| h3 | Space Grotesk | 1.5rem (24px) | 600 | 1.3 | — |
+| h4 | Space Grotesk | 1.125rem (18px) | 600 | 1.4 | — |
+| body-lg | Onest | 1.125rem (18px) | 400 | 1.6 | — |
+| body-md | Onest | 1rem (16px) | 400 | 1.5 | — |
+| body-sm | Onest | 0.875rem (14px) | 400 | 1.5 | — |
+| label | Onest | 0.75rem (12px) | 500 | 1 | 0.05em |
+| mono | ui-monospace | 0.875rem (14px) | 400 | — | — |
 
 ### Reglas
-- Valores monetarios **siempre** en `mono` (JetBrains Mono): `$12,500.00 MXN`
+- Valores monetarios y numéricos de dashboard **siempre** en `mono` (ui-monospace): `$12,500.00 MXN`
+- Headlines (titulares) **siempre** en `font-display` (Space Grotesk)
+- El `body` usa `font-sans` (Onest) por defecto en toda la app
 - Headlines nunca en más de 2 líneas en desktop
 - Body text máximo 65ch de ancho para legibilidad
 

@@ -479,6 +479,7 @@ export const esMX = {
 
   nav: {
     more: "Más",
+    search: "Buscar…",
     menuTitle: "Todas las secciones",
     menuDescription: "Navegación completa de Money Path",
     sections: {
@@ -810,6 +811,41 @@ export const esMX = {
       deudas: "Deudas",
       fondo: "Fondo de emergencia",
       patrimonio: "Patrimonio neto",
+      taxa: "Tasa de ahorro",
+    },
+
+    moneyAi: {
+      title: "Money AI",
+      subtitle: "Tu copiloto financiero.",
+      empty: "Tu resumen inteligente aparece aquí en cuanto haya suficientes datos.",
+    },
+    recent: {
+      title: "Movimientos recientes",
+      empty: "Aún no hay movimientos registrados.",
+    },
+    insights: {
+      title: "Insights",
+    },
+
+    period: {
+      month: "Este mes",
+      days7: "7 días",
+      days30: "30 días",
+      year: "Este año",
+      all: "Todo",
+    },
+    actions: {
+      refresh: "Actualizar",
+      newTransaction: "Nueva transacción",
+    },
+    quickActions: {
+      title: "Acciones rápidas",
+      items: [
+        { title: "Registrar movimiento", desc: "Lanza un ingreso o un gasto." },
+        { title: "Crear meta", desc: "Define un objetivo con monto y plazo." },
+        { title: "Registrar inversión", desc: "Aporta a tu portafolio." },
+        { title: "Ver resumen", desc: "Revisa tu situación completa." },
+      ],
     },
 
     sections: {
