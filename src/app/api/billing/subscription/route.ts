@@ -6,6 +6,7 @@ import {
   getEntitlements,
   logBillingEvent,
 } from "@/lib/billing";
+import { getGatewayConfig } from "@/lib/billing-gateway";
 
 export const dynamic = "force-dynamic";
 
@@ -85,11 +86,15 @@ export async function POST(request: Request) {
     payload: { action: body.action ?? null },
   });
 
+  const gateway = getGatewayConfig();
+  const isCakto = gateway.provider === "cakto" && gateway.configured;
+
   return NextResponse.json(
     {
-      error: "gateway_not_configured",
-      message:
-        "Esta acción requiere el proveedor de pagos conectado. No se realizó ningún cambio en tu suscripción.",
+      error: isCakto ? "managed_by_provider" : "gateway_not_configured",
+      message: isCakto
+        ? "La cancelación y renovación se gestionan en Cakto: cuando el webhook firmado confirma un cambio, tu plan se actualiza aquí automáticamente. No se realizó ningún cambio manual."
+        : "Esta acción requiere el proveedor de pagos conectado. No se realizó ningún cambio en tu suscripción.",
     },
     { status: 409 },
   );

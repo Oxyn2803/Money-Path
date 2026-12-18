@@ -131,6 +131,7 @@ export const billingDictionary = {
       historyEmpty: "Todavía no hay eventos de facturación.",
       historyHint: "Cada intento de checkout, respuesta del gateway y webhook queda registrado aquí.",
       gatewayTitle: "Pasarela de pagos",
+      redirecting: "Redirigiendo al pago…",
       gatewayNotConfigured:
         "No hay proveedor de pagos configurado. Ningún cobro se procesa en este entorno y el plan no puede cambiar sin un pago verificado.",
       gatewayConfigured: "Proveedor declarado: {provider}. Adaptador de cobro: pendiente de implementar.",

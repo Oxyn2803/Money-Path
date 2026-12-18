@@ -37,3 +37,4 @@ export * from "./input-group";
 export * from "./sidebar";
 export * from "./premium-card";
 export * from "./premium-background";
+export * from "./chart";
