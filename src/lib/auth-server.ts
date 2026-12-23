@@ -201,6 +201,7 @@ function buildAuth(secret: string) {
   trustedOrigins: (request?: Request) => {
     const staticOrigins = [
       "https://*.e2b.app",
+      "https://*.vercel.app",
       "http://localhost:3000",
       "http://localhost:3001",
       "http://127.0.0.1:3000",

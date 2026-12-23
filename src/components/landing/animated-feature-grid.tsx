@@ -76,7 +76,7 @@ export function AnimatedFeatureGrid() {
           delay: 0.3,
         });
       }
-    }, containerRef.current);
+    }, containerRef.current ?? undefined);
 
     return () => ctx.revert();
   }, []);
