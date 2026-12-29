@@ -174,11 +174,11 @@ Maintain sufficient contrast and accessibility.
 
 ### Typography
 
-- Headings: Plus Jakarta Sans.
-- Body: Inter.
-- Financial values and numerical data: JetBrains Mono.
+- Headings and display titles: Space Grotesk (loaded via `next/font` as `--font-space-grotesk`; applied with the `font-display` utility).
+- Body and interface text: Onest (loaded via `next/font` as `--font-onest`; applied with the `font-sans` utility, which is also the default `body` font).
+- Financial values, codes and tabular numerical data: `ui-monospace` (applied with the `font-mono` utility).
 
-Inspect the existing font configuration before introducing or replacing fonts.
+Inspect the existing font configuration in `src/app/layout.tsx` and `src/app/globals.css` before introducing or replacing fonts.
 
 ### Themes
 
@@ -219,7 +219,7 @@ Do not install duplicate components or create alternative implementations unnece
 
 ## 6. DASHBOARD AND EXPERIENCE
 
-The dashboard redesign uses shadcn/ui dashboard-01 as a structural reference.
+The dashboard is built entirely on the Money Path design system. The shadcn/ui `dashboard-01` mock template was removed — no dashboard code depends on it. Charts use Recharts through `src/components/ui/chart.tsx` (`ChartContainer`), and the dashboard components live in `src/components/dashboard/` (e.g. `wallet-hero`, `premium-stats-grid`, `charts-recharts`, `money-ai-card`, `recent-transactions`, `stat-card`, `circular-progress`).
 
 The Money Path design system must remain intact.
 

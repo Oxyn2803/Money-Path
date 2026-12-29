@@ -181,9 +181,16 @@ export default async function SuscripcionPage() {
                 {dict.billing.common.viewPlans}
               </Button>
             </Link>
-            <UpgradeButton size="sm" variant="ghost" featureLabel={common.pro}>
-              {dict.billing.gate.cta}
-            </UpgradeButton>
+            {info.plan !== "essential" && info.plan !== "pro" ? (
+              <UpgradeButton size="sm" variant="ghost" plan="essential">
+                Elegir Esencial
+              </UpgradeButton>
+            ) : null}
+            {info.plan !== "pro" ? (
+              <UpgradeButton size="sm" variant="primary" plan="pro">
+                {dict.billing.gate.cta}
+              </UpgradeButton>
+            ) : null}
           </div>
         </div>
         <div className="hidden min-h-[170px] sm:block bg-gradient-to-r from-surface via-surface/30 to-transparent" />

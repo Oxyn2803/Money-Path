@@ -1,0 +1,23 @@
+.silk-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Background layer: never intercept pointer input; motion is driven by
+     window-level listeners, so visual reactivity still works. */
+  pointer-events: none;
+}
+
+.silk-fallback {
+  background:
+    radial-gradient(120% 120% at 50% -10%, rgba(0, 200, 83, 0.22), transparent 55%),
+    radial-gradient(90% 90% at 80% 110%, rgba(0, 168, 69, 0.16), transparent 60%);
+}
+
+.silk-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}

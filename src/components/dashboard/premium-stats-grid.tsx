@@ -10,7 +10,7 @@ import {
   type IconProps,
 } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
-import { PremiumCard } from "@/components/ui/premium-card";
+import { StatCard } from "@/components/dashboard/stat-card";
 import { MoneyValue } from "@/components/ui/money-value";
 import { getDictionary } from "@/lib/i18n";
 import { formatMoney } from "@/lib/money";
@@ -57,7 +57,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
       bgColor: "bg-income",
       iconColor: "text-income",
       render: () => (
-        <PremiumCard className="flex flex-col gap-2.5 p-4" data-indicator="ingresos">
+        <StatCard data-indicator="ingresos">
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-2 text-xs font-bold text-text-secondary">
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-income-soft text-income">
@@ -71,8 +71,8 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
               </Badge>
             ) : null}
           </div>
-          <MoneyValue amount={data.incomeMonth.amount} kind="income" size="lg" />
-        </PremiumCard>
+          <MoneyValue amount={data.incomeMonth.amount} kind="income" size="lg" currency={currency} />
+        </StatCard>
       ),
     },
     {
@@ -83,7 +83,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
       bgColor: "bg-expense",
       iconColor: "text-expense",
       render: () => (
-        <PremiumCard className="flex flex-col gap-2.5 p-4" data-indicator="gastos">
+        <StatCard data-indicator="gastos">
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-2 text-xs font-bold text-text-secondary">
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-expense-soft text-expense">
@@ -97,8 +97,8 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
               </Badge>
             ) : null}
           </div>
-          <MoneyValue amount={data.expensesMonth.amount} kind="expense" size="lg" />
-        </PremiumCard>
+          <MoneyValue amount={data.expensesMonth.amount} kind="expense" size="lg" currency={currency} />
+        </StatCard>
       ),
     },
     {
@@ -108,7 +108,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
       bgColor: "bg-primary-soft",
       iconColor: "text-primary",
       render: () => (
-        <PremiumCard className="flex flex-col gap-2.5 p-4" data-indicator="saldo">
+        <StatCard data-indicator="saldo">
           <div className="flex items-center gap-2">
             <span className="flex items-center gap-2 text-xs font-bold text-text-secondary">
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-primary-soft text-primary">
@@ -121,8 +121,9 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
             amount={data.balance}
             kind={data.balance < 0 ? "expense" : "income"}
             size="lg"
+            currency={currency}
           />
-        </PremiumCard>
+        </StatCard>
       ),
     },
     {
@@ -133,7 +134,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
       bgColor: "bg-investment",
       iconColor: "text-investment",
       render: () => (
-        <PremiumCard className="flex flex-col gap-2.5 p-4" data-indicator="ahorro">
+        <StatCard data-indicator="ahorro">
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-2 text-xs font-bold text-text-secondary">
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-investment-soft text-investment">
@@ -143,8 +144,8 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
             </span>
             <Badge tone="neutral">{dict.dashboard.estimatedBadge}</Badge>
           </div>
-          <MoneyValue amount={data.savingsInvestment} kind="investment" size="lg" />
-        </PremiumCard>
+          <MoneyValue amount={data.savingsInvestment} kind="investment" size="lg" currency={currency} />
+        </StatCard>
       ),
     },
     {
@@ -155,7 +156,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
       bgColor: "bg-debt",
       iconColor: "text-debt",
       render: () => (
-        <PremiumCard className="flex flex-col gap-2.5 p-4" data-indicator="deudas">
+        <StatCard data-indicator="deudas">
           <div className="flex items-center gap-2">
             <span className="flex items-center gap-2 text-xs font-bold text-text-secondary">
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-debt-soft text-debt">
@@ -165,11 +166,11 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
             </span>
           </div>
           {data.debtsTotal.hasDebts ? (
-            <MoneyValue amount={data.debtsTotal.amount} kind="debt" size="lg" />
+            <MoneyValue amount={data.debtsTotal.amount} kind="debt" size="lg" currency={currency} />
           ) : (
             <p className="font-display text-lg font-semibold text-success">—</p>
           )}
-        </PremiumCard>
+        </StatCard>
       ),
     },
     {
@@ -185,7 +186,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
           : 0;
 
         return (
-          <PremiumCard className="flex flex-col gap-2.5 p-4" data-indicator="fondo">
+          <StatCard data-indicator="fondo">
             <div className="flex items-center gap-2">
               <span className="flex items-center gap-2 text-xs font-bold text-text-secondary">
                 <span className="grid h-7 w-7 place-items-center rounded-lg bg-info text-info">
@@ -194,7 +195,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
                 {dict.dashboard.indicators.fondo}
               </span>
             </div>
-            <MoneyValue amount={data.emergencyFund.current} kind="goal" size="lg" />
+            <MoneyValue amount={data.emergencyFund.current} kind="goal" size="lg" currency={currency} />
             <div className="mt-2">
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-primary-soft ring-1 ring-inset ring-border/60">
                 <div 
@@ -206,7 +207,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
                 {percent}% · {formatMoney(data.emergencyFund.target, { currency })}
               </p>
             </div>
-          </PremiumCard>
+          </StatCard>
         );
       },
     },
@@ -218,7 +219,7 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
       bgColor: "bg-investment",
       iconColor: "text-investment",
       render: () => (
-        <PremiumCard className="flex flex-col gap-2.5 p-4" data-indicator="patrimonio">
+        <StatCard data-indicator="patrimonio">
           <div className="flex items-center gap-2">
             <span className="flex items-center gap-2 text-xs font-bold text-text-secondary">
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-investment-soft text-investment">
@@ -227,15 +228,58 @@ export async function PremiumStatsGrid({ data }: { data: DashboardData }) {
               {dict.dashboard.indicators.patrimonio}
             </span>
           </div>
-          <MoneyValue amount={data.netWorth.amount} kind="equity" size="lg" />
-        </PremiumCard>
+          <MoneyValue amount={data.netWorth.amount} kind="equity" size="lg" currency={currency} />
+        </StatCard>
       ),
+    },
+    {
+      id: "taxa",
+      icon: IconTrendingUp,
+      label: dict.dashboard.indicators.taxa,
+      estimated: true,
+      bgColor: "bg-primary-soft",
+      iconColor: "text-primary",
+      render: () => {
+        const income = data.incomeMonth.amount;
+        const expenses = data.expensesMonth.amount;
+        const rate =
+          income > 0 ? Math.round(((income - expenses) / income) * 100) : 0;
+        const savings = income - expenses;
+        return (
+          <StatCard data-indicator="taxa">
+            <div className="flex items-center gap-2">
+              <span className="flex items-center gap-2 text-xs font-bold text-text-secondary">
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-primary-soft text-primary">
+                  <IconTrendingUp size={14} />
+                </span>
+                {dict.dashboard.indicators.taxa}
+              </span>
+            </div>
+            <p className="font-display text-2xl font-bold tabular-nums text-text">
+              {rate}%
+            </p>
+            <p className="text-[11px] tabular-nums text-text-secondary">
+              <MoneyValue
+                amount={savings}
+                kind={savings >= 0 ? "income" : "expense"}
+                size="sm"
+                currency={currency}
+              />{" "}
+              · {dict.dashboard.charts.currentMonth}
+            </p>
+          </StatCard>
+        );
+      },
     },
   ];
 
-  const visible = indicators.filter(indicator => 
-    data.visibleIndicators.includes(indicator.id)
-  );
+  const visible = indicators
+    .filter((indicator) => data.visibleIndicators.includes(indicator.id))
+    .sort(
+      (a, b) =>
+        data.visibleIndicators.indexOf(a.id) -
+        data.visibleIndicators.indexOf(b.id),
+    );
 
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

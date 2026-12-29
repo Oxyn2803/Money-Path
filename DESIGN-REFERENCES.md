@@ -26,7 +26,7 @@ Referências extraídas do estudo de caso **AI Finance Management SaaS & UX UI D
 ---
 
 ## 4. Tipografia & Cores
-- **Tipografia:** Plus Jakarta Sans (Headings), Inter (Body), JetBrains Mono (Valores monetários e dados tabulares).
+- **Tipografia:** Space Grotesk (Headings/display, utilidade `font-display`), Onest (Body, utilidade `font-sans`), ui-monospace (Valores monetários e dados tabulares, utilidade `font-mono`).
 - **Paleta de Cores:**
   - Primário: `#00C853` (Emerald)
   - Dark BG: `#0A0A0A`

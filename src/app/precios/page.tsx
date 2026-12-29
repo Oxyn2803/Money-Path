@@ -90,7 +90,7 @@ export default async function PricingPage() {
             {[
               {
                 q: "¿Puedo pagar hoy?",
-                a: "No todavía. El checkout está preparado, pero el gateway de pagos no está conectado en este entorno: no simulamos pagos ni activamos Esencial o Pro sin un cobro real verificado.",
+                a: "Sí. El pago se procesa de forma segura con nuestro proveedor de cobro conectado, y tu plan Esencial o Pro se activa únicamente tras un cobro real verificado.",
               },
               {
                 q: "¿El plan Free tiene límite de tiempo?",

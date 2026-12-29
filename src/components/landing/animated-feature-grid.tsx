@@ -14,7 +14,7 @@ interface AnimatedCard {
 const CARDS: AnimatedCard[] = [
   {
     icon: <Layers className="h-5 w-5" />,
-    title: "Dashboard",
+    title: "Panel financiero",
     description: "Consulta indicadores, gráficos y resúmenes para entender tu situación financiera.",
     color: "text-primary",
   },
@@ -39,7 +39,7 @@ const CARDS: AnimatedCard[] = [
   {
     icon: <TrendingUp className="h-5 w-5" />,
     title: "Inversiones",
-    description: "Monitorea tus inversiones y net worth con análisis de rendimiento.",
+    description: "Monitorea tus inversiones y tu patrimonio neto con análisis de rendimiento.",
     color: "text-primary",
   },
   {
@@ -76,7 +76,7 @@ export function AnimatedFeatureGrid() {
           delay: 0.3,
         });
       }
-    }, containerRef.current);
+    }, containerRef.current ?? undefined);
 
     return () => ctx.revert();
   }, []);

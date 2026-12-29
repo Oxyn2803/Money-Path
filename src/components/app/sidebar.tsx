@@ -10,6 +10,18 @@ import {
 } from "@/config/navigation";
 import { useDictionary } from "@/lib/i18n";
 import { clearSessionToken, signOut, useSession } from "@/lib/auth-client";
+import {
+  Sidebar as SidebarPrimitive,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@/components/ui/sidebar";
 import { NAV_ICONS } from "./nav-icons";
 import { NotificationCount } from "./notification-count";
 
@@ -24,34 +36,30 @@ function NavEntry({ item, pathname }: { item: NavItemDef; pathname: string }) {
   const active = isActive(pathname, item);
 
   return (
-    <Link
-      href={item.href}
-      aria-current={active ? "page" : undefined}
-      className={`relative flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 ${
-        active
-          ? "bg-primary/10 text-primary font-semibold"
-          : "text-muted hover:bg-surface hover:text-text"
-      }`}
-    >
-      {active ? (
-        <span
-          aria-hidden
-          className="absolute inset-y-1.5 left-0 w-0.5 rounded-full"
-          style={{ background: "#00C853" }}
-        />
-      ) : null}
-      <Icon
-        size={17}
-        className={active ? "" : "text-faint"}
-        style={active ? { color: "#00C853" } : {}}
-      />
-      {dict.nav.items[item.id]}
-      {item.id === "notificaciones" ? <NotificationCount /> : null}
-    </Link>
+    <SidebarMenuItem>
+      <SidebarMenuButton asChild data-active={active} aria-current={active ? "page" : undefined}>
+        <Link href={item.href} className="relative">
+          {active ? (
+            <span
+              aria-hidden
+              className="absolute inset-y-1.5 left-0 w-0.5 rounded-full"
+              style={{ background: "#00C853" }}
+            />
+          ) : null}
+          <Icon
+            size={17}
+            className={active ? "" : "text-faint"}
+            style={active ? { color: "#00C853" } : {}}
+          />
+          <span>{dict.nav.items[item.id]}</span>
+          {item.id === "notificaciones" ? <NotificationCount /> : null}
+        </Link>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
   );
 }
 
-/** Sidebar fija de escritorio (≥ lg). */
+/** Sidebar fija de escritorio (≥ lg) — 280px, primitivos shadcn. */
 export function Sidebar() {
   const dict = useDictionary();
   const router = useRouter();
@@ -71,34 +79,36 @@ export function Sidebar() {
   }
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-border bg-surface lg:flex">
+    <SidebarPrimitive className="hidden w-[280px] lg:flex">
       {/* Logo */}
-      <div className="border-b border-border/60 px-5 py-4">
+      <SidebarHeader className="border-b border-border/60 px-5 py-4">
         <Link href="/app" aria-label="Money Path — Inicio">
           <Wordmark />
         </Link>
-      </div>
+      </SidebarHeader>
 
       {/* Navegação */}
-      <nav aria-label="Navegación principal" className="flex-1 overflow-y-auto px-3 py-4">
+      <SidebarContent className="px-3 py-4">
         <div className="flex flex-col gap-5">
           {NAV_SECTIONS.map((section) => (
-            <div key={section.id}>
-              <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-faint">
+            <SidebarGroup key={section.id} className="p-0">
+              <SidebarGroupLabel className="px-3 pb-1.5">
                 {dict.nav.sections[section.id]}
-              </p>
-              <div className="flex flex-col gap-0.5">
-                {getNavItemsBySection(section.id).map((item) => (
-                  <NavEntry key={item.id} item={item} pathname={pathname} />
-                ))}
-              </div>
-            </div>
+              </SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu className="gap-0.5">
+                  {getNavItemsBySection(section.id).map((item) => (
+                    <NavEntry key={item.id} item={item} pathname={pathname} />
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
           ))}
         </div>
-      </nav>
+      </SidebarContent>
 
       {/* Rodapé da sidebar */}
-      <div className="border-t border-border/60 px-3 py-3">
+      <SidebarFooter className="border-t border-border/60 px-3 py-3">
         {session.data?.user ? (
           <div className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-background px-3 py-2.5">
             <div className="min-w-0">
@@ -129,7 +139,7 @@ export function Sidebar() {
         <p className="mt-1.5 px-1 text-[10px] font-semibold text-faint">
           {dict.nav.stageNote}
         </p>
-      </div>
-    </aside>
+      </SidebarFooter>
+    </SidebarPrimitive>
   );
 }

@@ -7,10 +7,22 @@ export {
   SidebarInset,
   SidebarRail,
   SidebarTrigger,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarGroupContent,
+  SidebarGroupAction,
   SidebarMenu,
   SidebarMenuItem,
-  SidebarMenuIcon,
-  SidebarMenuLabel,
+  SidebarMenuButton,
+  SidebarMenuAction,
+  SidebarMenuBadge,
+  SidebarMenuSkeleton,
+  SidebarMenuSub,
+  SidebarMenuSubItem,
+  SidebarMenuSubTrigger,
+  SidebarMenuSubContent,
+  SidebarMenuSubButton,
+  SidebarSeparator,
 } from "./sidebar";
 
-export { SidebarContext } from "./sidebar";
+export { SidebarContext, useSidebar } from "./sidebar";

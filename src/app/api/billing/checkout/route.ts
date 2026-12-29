@@ -107,6 +107,8 @@ export async function POST(request: Request) {
       interval,
       priceMinor: price.minor,
       currency: price.currency,
+      // URL de la pasarela Cakto (hosted checkout) cuando el pago puede iniciarse.
+      checkoutUrl: attempt.checkoutUrl ?? null,
       // Siempre explícito: nunca se afirma que el pago se completó.
       activated: false,
     },

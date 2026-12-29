@@ -75,7 +75,7 @@ export async function IndicatorGrid({ data }: { data: DashboardData }) {
           label={dict.dashboard.indicators.ingresos}
           estimated={data.incomeMonth.estimated}
         >
-          <MoneyValue amount={data.incomeMonth.amount} kind="income" size="lg" />
+          <MoneyValue amount={data.incomeMonth.amount} kind="income" size="lg" currency={currency} />
         </IndicatorCard>
       ),
     },
@@ -89,7 +89,7 @@ export async function IndicatorGrid({ data }: { data: DashboardData }) {
           label={dict.dashboard.indicators.gastos}
           estimated={data.expensesMonth.estimated}
         >
-          <MoneyValue amount={data.expensesMonth.amount} kind="expense" size="lg" />
+          <MoneyValue amount={data.expensesMonth.amount} kind="expense" size="lg" currency={currency} />
         </IndicatorCard>
       ),
     },
@@ -102,6 +102,7 @@ export async function IndicatorGrid({ data }: { data: DashboardData }) {
             amount={data.balance}
             kind={data.balance < 0 ? "expense" : "income"}
             size="lg"
+            currency={currency}
           />
         </IndicatorCard>
       ),
@@ -111,7 +112,7 @@ export async function IndicatorGrid({ data }: { data: DashboardData }) {
       icon: IconTrendingUp,
       render: () => (
         <IndicatorCard id="ahorro" icon={IconTrendingUp} label={dict.dashboard.indicators.ahorro} estimated>
-          <MoneyValue amount={data.savingsInvestment} kind="investment" size="lg" />
+          <MoneyValue amount={data.savingsInvestment} kind="investment" size="lg" currency={currency} />
         </IndicatorCard>
       ),
     },
@@ -121,7 +122,7 @@ export async function IndicatorGrid({ data }: { data: DashboardData }) {
       render: () => (
         <IndicatorCard id="deudas" icon={IconCreditCard} label={dict.dashboard.indicators.deudas} estimated>
           {data.debtsTotal.hasDebts ? (
-            <MoneyValue amount={data.debtsTotal.amount} kind="debt" size="lg" />
+            <MoneyValue amount={data.debtsTotal.amount} kind="debt" size="lg" currency={currency} />
           ) : (
             <p className="font-display text-lg font-semibold text-success">—</p>
           )}
@@ -138,7 +139,7 @@ export async function IndicatorGrid({ data }: { data: DashboardData }) {
             : 0;
         return (
           <IndicatorCard id="fondo" icon={IconShield} label={dict.dashboard.indicators.fondo} estimated>
-            <MoneyValue amount={data.emergencyFund.current} kind="goal" size="lg" />
+            <MoneyValue amount={data.emergencyFund.current} kind="goal" size="lg" currency={currency} />
             <div className="mt-1">
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-primary-50 ring-1 ring-inset ring-border/60">
                 <div className="h-full rounded-full bg-primary" style={{ width: `${percent}%` }} />
@@ -161,7 +162,7 @@ export async function IndicatorGrid({ data }: { data: DashboardData }) {
           label={dict.dashboard.indicators.patrimonio}
           estimated={data.netWorth.estimated}
         >
-          <MoneyValue amount={data.netWorth.amount} kind="equity" size="lg" />
+          <MoneyValue amount={data.netWorth.amount} kind="equity" size="lg" currency={currency} />
         </IndicatorCard>
       ),
     },

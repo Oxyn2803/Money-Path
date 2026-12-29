@@ -470,6 +470,7 @@ export const ptBR = {
 
   nav: {
     more: "Mais",
+    search: "Buscar…",
     menuTitle: "Todas as seções",
     menuDescription: "Navegação completa do Money Path",
     sections: {
@@ -799,6 +800,41 @@ export const ptBR = {
       deudas: "Dívidas",
       fondo: "Reserva de emergência",
       patrimonio: "Patrimônio líquido",
+      taxa: "Taxa de economia",
+    },
+
+    moneyAi: {
+      title: "Money AI",
+      subtitle: "O seu copiloto financeiro.",
+      empty: "O seu resumo inteligente aparece aqui assim que houver dados suficientes.",
+    },
+    recent: {
+      title: "Movimentos recentes",
+      empty: "Nenhum movimento registrado ainda.",
+    },
+    insights: {
+      title: "Insights",
+    },
+
+    period: {
+      month: "Este mês",
+      days7: "7 dias",
+      days30: "30 dias",
+      year: "Este ano",
+      all: "Tudo",
+    },
+    actions: {
+      refresh: "Atualizar",
+      newTransaction: "Nova transação",
+    },
+    quickActions: {
+      title: "Ações rápidas",
+      items: [
+        { title: "Registrar movimento", desc: "Lança uma receita ou uma despesa." },
+        { title: "Criar meta", desc: "Define um objetivo com valor e prazo." },
+        { title: "Registrar investimento", desc: "Aporta ao seu portfólio." },
+        { title: "Ver resumo", desc: "Revise a sua situação completa." },
+      ],
     },
 
     sections: {

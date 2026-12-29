@@ -17,6 +17,9 @@ export const metadata: Metadata = {
 };
 import { SessionGate } from "@/components/app/session-gate";
 import { Sidebar } from "@/components/app/sidebar";
+import { TopbarSearch } from "@/components/app/topbar-search";
+import { NotificationBell } from "@/components/app/notification-bell";
+import { UserMenu } from "@/components/app/user-menu";
 import { Wordmark } from "@/components/wordmark";
 import { getEntitlements } from "@/lib/billing";
 import { getSession } from "@/lib/auth";
@@ -61,14 +64,13 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
 
       <Sidebar />
 
-      <div className="relative lg:pl-[264px] z-10">
-        {/* Topbar estilo dashboard-01 para escritorio */}
-        <header className="sticky top-0 z-30 hidden h-14 items-center justify-between border-b border-border bg-surface/85 px-6 backdrop-blur-md lg:flex">
-          <div className="flex items-center gap-3 text-xs font-semibold text-muted">
-            <span className="h-2 w-2 rounded-full bg-[#00C853]" aria-hidden />
-            <span>Money Path</span>
-          </div>
-          <div className="flex items-center gap-3">
+      <div className="relative lg:pl-[280px] z-10">
+        {/* Topbar funcional: busca + sino + conta */}
+        <header className="sticky top-0 z-30 hidden h-14 items-center gap-4 border-b border-border bg-surface/85 px-6 backdrop-blur-md lg:flex">
+          <TopbarSearch />
+          <div className="ml-auto flex items-center gap-2">
+            <NotificationBell />
+            <UserMenu user={session?.user ?? null} />
             <Link
               href="/app/suscripcion"
               className="flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-[11px] font-bold text-muted transition-colors hover:border-[#00C853]/40 hover:text-text"
@@ -86,26 +88,14 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         </header>
 
         {/* Cabeçalho mobile */}
-        <header className="sticky top-0 z-30 border-b border-border bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm lg:hidden">
-          <div className="flex items-center justify-between gap-3 px-5 py-3">
-            <Link href="/app" aria-label="Money Path — Inicio" className="shrink-0">
-              <Wordmark />
-            </Link>
-            <div className="flex items-center gap-2">
-              <ThemeToggle initialTheme={theme} compact />
-              <Link
-                href="/app/suscripcion"
-                className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1.5 text-[11px] font-bold text-muted transition-colors hover:text-text"
-              >
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    plan !== "free" ? "bg-[#00C853]" : "bg-faint"
-                  }`}
-                  aria-hidden
-                />
-                {plan === "pro" ? "Pro" : plan === "essential" ? "Esencial" : dict.billing.common.free}
-              </Link>
-            </div>
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border bg-background/95 px-5 py-3 pt-[env(safe-area-inset-top)] backdrop-blur-sm lg:hidden">
+          <Link href="/app" aria-label="Money Path — Inicio" className="shrink-0">
+            <Wordmark />
+          </Link>
+          <div className="flex items-center gap-2">
+            <NotificationBell compact />
+            <UserMenu compact user={session?.user ?? null} />
+            <ThemeToggle initialTheme={theme} compact />
           </div>
         </header>
 

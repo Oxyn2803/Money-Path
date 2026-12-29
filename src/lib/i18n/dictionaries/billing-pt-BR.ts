@@ -136,6 +136,7 @@ export const billingDictionaryPtBr = {
       historyHint:
         "Cada tentativa de checkout, resposta do gateway e webhook fica registrada aqui.",
       gatewayTitle: "Gateway de pagamentos",
+      redirecting: "Redirecionando para o pagamento…",
       gatewayNotConfigured:
         "Não há provedor de pagamentos configurado. Nenhuma cobrança é processada neste ambiente e o plano não pode mudar sem um pagamento verificado.",
       gatewayConfigured:

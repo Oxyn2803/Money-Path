@@ -1,6 +1,11 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
-export type CardVariant = "default" | "elevated" | "outline" | "featured";
+export type CardVariant =
+  | "default"
+  | "elevated"
+  | "outline"
+  | "featured"
+  | "interactive";
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   variant?: CardVariant;
@@ -12,6 +17,9 @@ const VARIANT_CLASSES: Record<CardVariant, string> = {
   outline: "border border-border-strong bg-surface",
   /** Featured pricing card - primary border + glow shadow */
   featured: "border-2 border-primary bg-surface shadow-glow",
+  /** Interactable card - elevates shadow on hover (Etapa D: single source of truth). */
+  interactive:
+    "border border-border bg-surface shadow-card hover:shadow-elevated transition-all duration-200",
 };
 
 /** Container de conteúdo com bordas discretas e sombra sutil. */

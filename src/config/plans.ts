@@ -132,11 +132,11 @@ export const PLAN_CATALOG: Record<PlanId, PlanDefinition> = {
  * Cada fila indica el `minPlan` requerido (`free`, `essential` o `pro`).
  */
 export const FEATURES: FeatureDefinition[] = [
-  { id: "dashboard", label: "Dashboard básico", detail: "Indicadores esenciales y gráficos del inicio", group: "esenciales", minPlan: "free", free: true },
+  { id: "dashboard", label: "Panel financiero básico", detail: "Indicadores esenciales y gráficos del inicio", group: "esenciales", minPlan: "free", free: true },
   { id: "ingresos", label: "Ingresos y gastos", detail: "Registro de movimientos fijos, variables y por categoría", group: "esenciales", minPlan: "free", free: true },
   { id: "presupuesto", label: "Presupuesto y recurrencias", detail: "Presupuesto mensual, movimientos recurrentes, cobros futuros y plazos", group: "esenciales", minPlan: "free", free: true },
   { id: "metas", label: "Metas financieras", detail: `Hasta ${GOALS_FREE_LIMIT} metas activas en Free`, group: "esenciales", minPlan: "free", free: true },
-  { id: "patrimonio_basico", label: "Visualización básica del patrimonio", detail: "Resumen neto en el dashboard", group: "esenciales", minPlan: "free", free: true },
+  { id: "patrimonio_basico", label: "Visualización básica del patrimonio", detail: "Resumen neto en el panel financiero", group: "esenciales", minPlan: "free", free: true },
 
   { id: "metas_ilimitadas", label: "Metas ilimitadas", detail: "Seguimiento de objetivos sin límite de metas activas", group: "planificacion", minPlan: "essential", free: false },
   { id: "deudas", label: "Gestión de deudas", detail: "Saldos, abonos y comparación Avalancha vs. Bola de nieve", group: "planificacion", minPlan: "essential", free: false },

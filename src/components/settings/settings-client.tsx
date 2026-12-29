@@ -61,7 +61,11 @@ export function SettingsModule({
   const [name, setName] = useState(data.name);
   const [savingName, setSavingName] = useState(false);
   const [country, setCountry] = useState(data.country);
-  const [language, setLanguage] = useState(data.language);
+  const [language, setLanguage] = useState<string>(
+    (ACTIVE_LANGUAGES as readonly string[]).includes(data.language)
+      ? data.language
+      : "es-MX",
+  );
   const [savingProfile, setSavingProfile] = useState(false);
 
   const [emailValue, setEmailValue] = useState(email);
@@ -409,7 +413,7 @@ export function SettingsModule({
                   ))}
                   {FUTURE_LANGUAGES.map((code) => (
                     <option key={code} value={code} disabled>
-                      {code === "en-US" ? "English (US)" : code} · {s.profile.languageSoon}
+                      {code === "en-US" ? "Inglés (Estados Unidos)" : code} · {s.profile.languageSoon}
                     </option>
                   ))}
                 </Select>

@@ -91,6 +91,14 @@
   /* ── Text Variants ──────────────────────────────────────────────────────── */
   --color-faint: rgba(255,255,255,0.45);
 
+  /* ── Chart Colors (shadcn Chart / Recharts) ──────────────────────────── */
+  /* Mapeados para a paleta esmeralda do Money Path (dark-first). */
+  --chart-1: var(--color-primary);
+  --chart-2: var(--color-income);
+  --chart-3: var(--color-expense);
+  --chart-4: var(--color-debt);
+  --chart-5: var(--color-investment);
+
   /* ── Border Radius ──────────────────────────────────────────────────── */
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -226,6 +234,34 @@
   --color-info: #0284C7;
   --color-info-strong: #0369A1;
   --color-info-soft: #E0F2FE;
+
+  /* Text-variant tokens (THE central fix: were stuck at white-on-dark in light) */
+  --color-faint: rgba(15,23,19,0.45);
+
+  /* Accent (copper/gold) — darkened for legible text on a light surface */
+  --color-accent-50: #FFF8E1;
+  --color-accent-100: #FFEDC2;
+  --color-accent-200: #FBD996;
+  --color-accent-300: #F2B340;
+  --color-accent-400: #E69B14;
+  --color-accent-500: #C27400;
+  --color-accent-600: #A85E00;
+  --color-accent-700: #8A4B00;
+  --color-accent-800: #6F3C00;
+  --color-accent-900: #5A3000;
+
+  /* Primary tints — slightly stronger soft fills so they read on white */
+  --color-primary-50: rgba(0,168,69,0.06);
+  --color-primary-100: rgba(0,168,69,0.12);
+  --color-primary-200: rgba(0,168,69,0.20);
+  --color-primary-300: rgba(0,168,69,0.30);
+  --color-primary-400: rgba(0,168,69,0.42);
+
+  /* Semantic soft fills — visible tints on a light surface */
+  --color-income-soft: rgba(0,138,56,0.10);
+  --color-expense-soft: rgba(211,47,47,0.08);
+  --color-debt-soft: rgba(194,116,0,0.10);
+  --color-investment-soft: rgba(2,119,189,0.10);
 
   /* Shadows (lighter for light mode) */
   --shadow-sm: 0 1px 2px rgba(15,23,19,0.04);
@@ -401,3 +437,56 @@
 [style*="animation-delay-100ms"] { animation-delay: 0.1s; }
 [style*="animation-delay-150ms"] { animation-delay: 0.15s; }
 [style*="animation-delay-200ms"] { animation-delay: 0.2s; }
+/* ── Landing demo charts: SVG draw / bar grow (respects reduced motion) ── */
+@keyframes mp-draw { to { stroke-dashoffset: 0; } }
+@keyframes mp-fade { to { opacity: 1; } }
+@keyframes mp-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+.mp-draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mp-draw 1.6s ease forwards;
+}
+.mp-draw-area {
+  opacity: 0;
+  animation: mp-fade 0.8s ease 1.1s forwards;
+}
+.mp-grow {
+  transform-origin: bottom;
+  animation: mp-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Glassmorphism ──────────────────────────────────────────────────── */
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+@keyframes mp-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: mp-float 6s ease-in-out infinite; }
+.animate-float-slow { animation: mp-float 9s ease-in-out infinite; }
+
+@keyframes mp-pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.animate-pulse-glow { animation: mp-pulse-glow 5s ease-in-out infinite; }
+
+@keyframes mp-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: mp-marquee 28s linear infinite; }

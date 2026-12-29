@@ -47,10 +47,13 @@ export async function NextStepCard({ data, topDebtName }: { data: DashboardData;
     return (
       <section
         aria-labelledby="next-step-title"
-        className="group relative rounded-2xl border glass-border bg-surface/80 backdrop-blur-xl p-6 shadow-glass transition-all duration-300 hover:shadow-[0_0_32px_rgba(0,200,83,0.20)]"
+        className="group relative overflow-hidden rounded-[var(--radius-2xl)] border glass-border bg-surface/80 backdrop-blur-xl p-6 shadow-glass transition-all duration-300 hover:shadow-[0_0_32px_rgba(0,200,83,0.20)]"
       >
-        {/* Subtle glow overlay for incomplete state */}
-        <div className="absolute -top-4 -right-4 w-20 h-20 bg-accent-500/10 rounded-full blur-xl" />
+        {/* Contained corner glow for the incomplete state (stays inside the card) */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-accent-500/15 blur-2xl"
+        />
         
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3.5">
@@ -88,10 +91,13 @@ export async function NextStepCard({ data, topDebtName }: { data: DashboardData;
   return (
     <section
       aria-labelledby="next-step-title"
-      className="group relative rounded-2xl border glass-border bg-surface/80 backdrop-blur-xl p-6 shadow-glass transition-all duration-300 hover:shadow-glow"
+      className="group relative overflow-hidden rounded-[var(--radius-2xl)] border glass-border bg-surface/80 backdrop-blur-xl p-6 shadow-glass transition-all duration-300 hover:shadow-glow"
     >
-      {/* Glassmorphism glow overlay for primary actions */}
-      <div className="absolute -top-4 -right-4 w-20 h-20 bg-primary/5 rounded-full blur-xl" />
+      {/* Contained corner glow for primary actions (stays inside the card) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-primary/10 blur-2xl"
+      />
       
       <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3.5">
