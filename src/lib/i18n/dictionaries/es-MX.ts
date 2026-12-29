@@ -181,8 +181,8 @@ export const esMX = {
         desc: "Diagnóstico inicial en 10 pasos y primer estado del Money Path.",
       },
       s6: {
-        title: "Dashboard",
-        desc: "Página Inicio completa: indicadores personalizables, gráficos y el próximo paso de tu ruta.",
+        title: "Panel financiero",
+        desc: "Panel de inicio completo: indicadores personalizables, gráficos y el próximo paso de tu ruta.",
       },
       s7: {
         title: "Presupuesto",
@@ -247,7 +247,7 @@ export const esMX = {
       s22: {
         title: "Monetización",
         desc:
-          "Planes Free y Pro, tabla comparativa, upgrade con periodicidad mensal/anual, estado de suscripción y bloqueo elegante de recursos premium.",
+          "Planes Free y Pro, tabla comparativa, mejora de plan con periodicidad mensual/anual, estado de suscripción y bloqueo elegante de recursos premium.",
       },
       s23: {
         title: "Auditoría de seguridad y finanzas",
@@ -495,7 +495,7 @@ export const esMX = {
       presupuesto: "Presupuesto",
       deudas: "Deudas",
       fondo: "Fondo de emergencia",
-      metas: "Metas",
+      metas: "Metas financieras",
       inversiones: "Inversiones",
       patrimonio: "Patrimonio",
       money_path: "Money Path",
@@ -546,7 +546,7 @@ export const esMX = {
       description: "Tu reserva para imprevistos: meta, avance y aportaciones.",
     },
     metas: {
-      title: "Metas",
+      title: "Metas financieras",
       description: "Objetivos con monto, plazo y plan de aportación.",
     },
     inversiones: {
@@ -2253,14 +2253,14 @@ export const esMX = {
       view: "Ver",
     },
     types: {
-      future_receipt: "Receita futura",
+      future_receipt: "Cobro futuro",
       due_date: "Vencimiento",
-      installment: "Parcela",
+      installment: "Cuota",
       goal: "Meta",
       debt: "Deuda",
-      budget: "Orçamento",
+      budget: "Presupuesto",
       emergency_fund: "Fondo de emergencia",
-      insight: "Insights",
+      insight: "Análisis",
     },
     items: {
       futureReceipt: { title: "Cobro próximo: {name}", body: "Esperas {amount} el {date}." },

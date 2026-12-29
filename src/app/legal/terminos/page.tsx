@@ -67,24 +67,24 @@ export default function TerminosPage() {
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
             <strong className="text-text">Free:</strong> ingresos, gastos,
-            orçamento, dashboard básico, hasta 3 metas y patrimonio básico. No
+            presupuesto, panel financiero básico, hasta 3 metas y patrimonio básico. No
             caduca.
           </li>
           <li>
             <strong className="text-text">Pro:</strong> US$ 29.90 al año (o
-            US$ 3.90 al mes) e incluye dívidas, fondo de emergencia,
+            US$ 3.90 al mes) e incluye deudas, fondo de emergencia,
             inversiones, patrimonio completo, Money Path™, Money AI,
-            relatórios, calculadoras y Academia completa.
+            reportes, calculadoras y Academia completa.
           </li>
           <li>
             Los precios están en USD y pueden cambiar; si ya tienes una
             suscripción activa, el cambio se aplica al siguiente periodo.
           </li>
           <li>
-            <strong className="text-text">Hoy no se procesan pagos:</strong> el
-            checkout está construido pero sin proveedor de cobro conectado, por
-            lo que no es posible contratar Pro. No existe ninguna forma de
-            activar Pro sin un pago verificado.
+            <strong className="text-text">Pagos seguros:</strong> los pagos se
+            procesan a través de nuestro proveedor de cobro conectado. Tu plan
+            se activa únicamente después de un pago verificado; no existe
+            ninguna forma de activar un plan de pago sin ese pago.
           </li>
         </ul>
       </Section>
@@ -92,7 +92,7 @@ export default function TerminosPage() {
       <Section title="4. No es asesoría financiera">
         <p>
           Todo lo que Money Path calcula —incluidos Money Path™, Money AI,
-          relatórios, simulaciones y calculadoras— es{" "}
+          reportes, simulaciones y calculadoras— es{" "}
           <strong className="text-text">orientación derivada de los datos que
           tú registras</strong>. No constituye asesoría financiera, de
           inversión, fiscal ni legal, ni una recomendación de compra o venta.

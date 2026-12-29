@@ -19,7 +19,7 @@ const PLAN_ORDER: PlanId[] = ["free", "essential", "pro"];
 
 const PLAN_BULLETS: Record<PlanId, string[]> = {
   free: [
-    "Dashboard básico",
+    "Panel financiero básico",
     "Registro de ingresos y gastos",
     "Presupuesto básico y recurrencias",
     "Hasta 3 metas activas",

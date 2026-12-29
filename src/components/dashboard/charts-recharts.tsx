@@ -34,7 +34,7 @@ const DONUT_PALETTE = [
 ];
 
 function compactCurrency(value: number, currency: string): string {
-  return new Intl.NumberFormat("pt-BR", {
+  return new Intl.NumberFormat("es-419", {
     style: "currency",
     currency,
     notation: "compact",
@@ -43,7 +43,7 @@ function compactCurrency(value: number, currency: string): string {
 }
 
 function fullCurrency(minor: number, currency: string): string {
-  return new Intl.NumberFormat("pt-BR", {
+  return new Intl.NumberFormat("es-419", {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
@@ -53,7 +53,7 @@ function fullCurrency(minor: number, currency: string): string {
 function monthLabel(date: string): string {
   const d = new Date(date);
   if (Number.isNaN(d.getTime())) return date;
-  return d.toLocaleDateString("pt-BR", { month: "short" }).replace(".", "");
+  return d.toLocaleDateString("es-419", { month: "short" }).replace(".", "");
 }
 
 export function IncomeVsExpensesChart({
@@ -69,8 +69,8 @@ export function IncomeVsExpensesChart({
     expenses: s.expenses / 100,
   }));
   const config: ChartConfig = {
-    income: { label: "Receitas", color: "var(--chart-2)" },
-    expenses: { label: "Despesas", color: "var(--chart-3)" },
+    income: { label: "Ingresos", color: "var(--chart-2)" },
+    expenses: { label: "Gastos", color: "var(--chart-3)" },
   };
 
   return (
@@ -214,7 +214,7 @@ export function NetWorthArea({
 }) {
   const data = points.map((p) => ({ date: p.date, netWorth: p.amount / 100 }));
   const config: ChartConfig = {
-    netWorth: { label: "Patrimônio", color: "var(--chart-1)" },
+    netWorth: { label: "Patrimonio neto", color: "var(--chart-1)" },
   };
 
   return (

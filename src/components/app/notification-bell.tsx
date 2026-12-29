@@ -7,7 +7,7 @@ export function NotificationBell({ compact = false }: { compact?: boolean }) {
   return (
     <Link
       href="/app/notificaciones"
-      aria-label="Notificações"
+      aria-label="Notificaciones"
       className={`relative grid shrink-0 place-items-center rounded-xl border border-border bg-surface text-muted transition-colors hover:border-[#00C853]/40 hover:text-text ${compact ? "h-9 w-9" : "h-9 w-9"}`}
     >
       <IconBell size={17} />

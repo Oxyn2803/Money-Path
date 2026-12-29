@@ -69,7 +69,7 @@ export function Modal({
                     {title}
                   </DialogPrimitive.Title>
                 ) : (
-                  <DialogPrimitive.Title className="sr-only">Dialog</DialogPrimitive.Title>
+                  <DialogPrimitive.Title className="sr-only">Diálogo</DialogPrimitive.Title>
                 )}
                 {description ? (
                   <DialogPrimitive.Description className="mt-1 text-xs text-muted">

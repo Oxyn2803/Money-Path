@@ -21,7 +21,7 @@ export interface FinancialRibbonProps {
   className?: string;
 }
 
-function monthLabel(date: string, locale = "pt-BR"): string {
+function monthLabel(date: string, locale = "es-419"): string {
   const d = new Date(date);
   if (Number.isNaN(d.getTime())) return date;
   return d.toLocaleDateString(locale, { month: "short" }).replace(".", "");
@@ -36,8 +36,8 @@ function monthLabel(date: string, locale = "pt-BR"): string {
 export default function FinancialRibbon({
   points,
   currency = "BRL",
-  label = "Patrimônio",
-  locale = "pt-BR",
+  label = "Patrimonio neto",
+  locale = "es-419",
   height = 130,
   showDelta = true,
   showRange = true,

@@ -8,11 +8,7 @@
  */
 
 import type { LocaleCode } from "@/config/locales";
-import {
-  DEFAULT_LOCALE,
-  isLocaleCode,
-  localeFromAcceptLanguage,
-} from "@/config/locales";
+import { DEFAULT_LOCALE } from "@/config/locales";
 import { esMX } from "./dictionaries/es-MX";
 import { ptBR } from "./dictionaries/pt-BR";
 
@@ -45,24 +41,15 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
 /* ── Resolução no servidor ──────────────────────────────────────────── */
 
 export async function resolveLocale(): Promise<LocaleCode> {
-  try {
-    const { cookies, headers } = await import("next/headers");
-    const jar = await cookies();
-    const fromCookie = jar.get(LOCALE_COOKIE)?.value;
-    if (fromCookie && isLocaleCode(fromCookie)) return fromCookie;
-
-    const requestHeaders = await headers();
-    const fromHeader = localeFromAcceptLanguage(requestHeaders.get("accept-language"));
-    if (fromHeader) return fromHeader;
-  } catch {
-    // Fora de um request (scripts, tests): locale base.
-  }
+  // Money Path se publica únicamente en español latinoamericano (es-419):
+  // la interfaz nunca se sirve en otro idioma, sin importar el navegador,
+  // la cookie `mp_locale` ni el país del usuario.
   return DEFAULT_LOCALE;
 }
 
-export async function getDictionary(locale?: string | null): Promise<Dictionary> {
-  const code = locale ?? (await resolveLocale());
-  return dictionaries[isLocaleCode(code) ? code : DEFAULT_LOCALE];
+export async function getDictionary(_locale?: string | null): Promise<Dictionary> {
+  void _locale;
+  return dictionaries[DEFAULT_LOCALE];
 }
 
 export async function setLocaleCookie(locale: LocaleCode): Promise<void> {

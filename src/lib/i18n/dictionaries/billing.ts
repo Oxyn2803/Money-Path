@@ -55,7 +55,7 @@ export const billingDictionary = {
       faq: [
         {
           q: "¿Puedo pagar hoy?",
-          a: "No todavía. El checkout está construido, pero el gateway de pagos no está conectado en este entorno: no simulamos pagos ni activamos Pro sin un cobro real verificado.",
+          a: "Sí. El pago se procesa de forma segura con nuestro proveedor de cobro conectado, y tu plan se activa únicamente tras un cobro real verificado.",
         },
         {
           q: "¿Qué pasa con mis datos si paso de Free a Pro?",
@@ -63,7 +63,7 @@ export const billingDictionary = {
         },
         {
           q: "¿El plan Free caduca?",
-          a: "No. Free incluye ingresos, gastos, orçamento, dashboard básico, hasta 3 metas y patrimonio básico de forma permanente.",
+          a: "No. Free incluye ingresos, gastos, presupuesto, panel financiero básico, hasta 3 metas y patrimonio básico de forma permanente.",
         },
       ],
     },
@@ -82,7 +82,7 @@ export const billingDictionary = {
     },
     upgrade: {
       title: "Mejorar a Pro",
-      subtitle: "Elige la periodicidad. El pago se procesa cuando el gateway esté conectado.",
+      subtitle: "Elige la periodicidad. El pago se procesa de forma segura con nuestro proveedor de cobro.",
       chooseInterval: "Periodicidad",
       payNow: "Continuar al pago",
       processing: "Preparando…",
@@ -129,7 +129,7 @@ export const billingDictionary = {
       },
       historyTitle: "Bitácora de facturación",
       historyEmpty: "Todavía no hay eventos de facturación.",
-      historyHint: "Cada intento de checkout, respuesta del gateway y webhook queda registrado aquí.",
+      historyHint: "Cada intento de pago, cada respuesta del proveedor de cobro y cada confirmación de pago quedan registrados aquí.",
       gatewayTitle: "Pasarela de pagos",
       redirecting: "Redirigiendo al pago…",
       gatewayNotConfigured:

@@ -277,7 +277,7 @@ export function OrganizaSection() {
   const items = [
     {
       icon: LayoutDashboard,
-      title: "Dashboard",
+      title: "Panel financiero",
       desc: "Todo comienza con una visión general. Consulta indicadores, gráficos y resúmenes para entender mejor tu situación financiera.",
       visual: <AreaChartDemo className="h-24" />,
     },
@@ -893,7 +893,7 @@ const PLANS: Plan[] = [
     features: [
       "Registro y organización de ingresos y gastos básicos.",
       "Presupuesto.",
-      "Dashboard básico.",
+      "Panel financiero básico.",
       "Indicadores financieros.",
       "Hasta 3 metas activas.",
       "Patrimonio básico.",

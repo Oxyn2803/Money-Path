@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "¿Puedo cambiar de plan después?",
-    a: "Puedes comenzar en el plan Free sin costo y sin tarjeta. Cuando el gateway de pagos esté habilitado en el sistema, podrás mejorar o gestionar tu suscripción desde tu cuenta.",
+    a: "Puedes comenzar en el plan Free sin costo y sin tarjeta. Cuando quieras, puedes mejorar o gestionar tu suscripción desde tu cuenta.",
   },
   {
     q: "¿Mis datos financieros son privados?",

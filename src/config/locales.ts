@@ -96,7 +96,7 @@ export const LOCALES: Record<LocaleCode, LocaleConfig> = {
     code: "es-MX",
     language: "es",
     country: "MX",
-    label: "Español (México)",
+    label: "Español (Latinoamérica)",
     currency: "MXN",
     isDefault: true,
   },
@@ -116,9 +116,6 @@ export const LOCALES: Record<LocaleCode, LocaleConfig> = {
  * localización correcta sin tener que cambiar nada a mano.
  */
 const ACCEPT_LANGUAGE_MAP: Record<string, LocaleCode> = {
-  pt: "pt-BR",
-  "pt-br": "pt-BR",
-  "pt-pt": "pt-BR",
   es: "es-MX",
   "es-mx": "es-MX",
 };
@@ -142,9 +139,9 @@ export function localeFromAcceptLanguage(header: string | null | undefined): Loc
 /** Locale por defecto del producto (origen de México). */
 export const DEFAULT_LOCALE: LocaleCode = "es-MX";
 
-/** País → locale sugerido en el onboarding. */
-export function localeForCountry(country: string): LocaleCode {
-  return country === "BR" ? "pt-BR" : "es-MX";
+/** País → locale del producto: siempre español latinoamericano (es-419). */
+export function localeForCountry(_country: string): LocaleCode {
+  return DEFAULT_LOCALE;
 }
 
 /** País → moneda sugerida en el onboarding. */
